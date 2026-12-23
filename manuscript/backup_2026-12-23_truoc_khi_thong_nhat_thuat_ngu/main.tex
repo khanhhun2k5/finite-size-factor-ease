@@ -1,0 +1,687 @@
+%% ======================================================================
+%% Bản thảo nộp Physica A: Statistical Mechanics and its Applications
+%% Class: Elsevier CAS v2.4. Biên dịch: latexmk -pdf main.tex
+%% Class đã tự đặt font, cỡ chữ, lề; không nạp thêm geometry, times, ...
+%% ======================================================================
+
+%% Hai cột: đổi cas-sc thành cas-dc. Giãn dòng để bình duyệt: thêm review.
+\documentclass[a4paper,fleqn]{cas-sc}
+
+%% \citep{...} -> [1];  \citet{...} -> Forbes and Rigobon [1]
+\usepackage[numbers,sort&compress]{natbib}
+%\usepackage{lineno}            % đánh số dòng: bỏ % ở đây và ở \linenumbers
+
+\graphicspath{{figures/}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+%% \begin{proof}[Proof of Theorem~\ref{...}] ... \end{proof}
+\newenvironment{proof}[1][Proof]%
+  {\par\addvspace{6pt}\noindent\textsc{#1.}\enspace\ignorespaces}%
+  {\qed\par\addvspace{6pt}}
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+%% ======================================================================
+%% TRANG TIÊU ĐỀ
+%% ======================================================================
+\shorttitle{Finite-Size Effects of Factor Removal on Extremal Dependence}
+\shortauthors{K.H. Pham and A.T. Tran}
+
+\title[mode=title]{Finite-Size Effects of Factor Removal on Extremal Dependence in Financial Networks}
+
+%% Khi có ORCID: \author[a]{Tên}[orcid=0000-0000-0000-0000] và xóa dòng \let dưới đây
+%% (dòng này chỉ để ẩn mục "ORCID(s):" đang trống).
+\let\printorcid\relax
+\author[a]{Khanh Huong Pham}
+\ead{Huong.pk237443@sis.hust.edu.vn}
+\credit{Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft}
+
+\author[a]{Anh Tu Tran}
+\cormark[1]
+\credit{Conceptualization, Methodology, Supervision, Validation, Writing -- review \& editing}
+
+%% Tạp chí yêu cầu địa chỉ bưu chính đầy đủ: điền addressline và postcode.
+\affiliation[a]{organization={Faculty of Mathematics and Informatics,
+                Hanoi University of Science and Technology},
+%                addressline={},
+                city={Hanoi},
+%                postcode={},
+                country={Vietnam}}
+
+\cortext[1]{Corresponding author}
+
+\begin{abstract}
+Removing a collective market mode redistributes idiosyncratic fluctuations across the residual coordinates of a financial system. We characterize this effect using the existing two-sided causal tail coefficient, applied here as a measure of extremal dependence. Extending its known expression for structural causal models to arbitrary finite linear transformations of independent symmetric regularly varying shocks, we show that the limiting coefficient equals one half plus one half of the conditioning tail weight carried by sources shared with the target. Population covariance-PCA and leave-one-out factor removal in an equal-loading model therefore yield maximal extremal response at every finite system size, although the true-factor residuals are independent. We derive a joint dimension--threshold limit: the ratio of the shock quantile to the number of assets controls the transition from the independent value to saturation. Rare-event importance sampling for Student-$t$ shocks illustrates this transition. A symmetric product-form dependence matrix can additionally induce an exposure-sorted EASE ordering without directional asymmetry. In a panel of 60 Vietnamese equities over 2,103 common dates, 34 of the 50 strongest residual pairs belong to the same sector, against 6.62 expected under label permutation. Nested baskets of up to 100 assets reveal exposure-related orderings whose sensitivity to factor removal depends on the tail threshold and basket composition. Simultaneous pairwise tests provide no robust confirmation of the previously selected directional links. The findings separate finite-size projection effects, collective exposure and residual network structure.
+\end{abstract}
+
+\begin{keywords}
+Extremal dependence \sep Financial networks \sep Collective fluctuations \sep Finite-size scaling \sep Factor models \sep Causal ordering \sep Econophysics
+\end{keywords}
+
+\maketitle
+
+%\linenumbers
+
+%% ======================================================================
+%% NỘI DUNG
+%% ======================================================================
+\section{Introduction}\label{introduction}
+
+Financial assets share exposure to market conditions, sectoral shocks
+and changes in volatility. Strong comovement during extreme events can
+therefore reflect common exposure without identifying directional
+transmission. The distinction is longstanding in financial contagion
+research. \citet{Forbes2002} show that volatility changes can distort
+correlation-based contagion tests. Extremal causal analysis asks a
+related question under different assumptions: whether a response to
+another variable's extremes identifies an ancestral relation.
+
+\citet{Gnecco2021} introduce causal tail coefficients, including the version sensitive to both tails that we use here, and EASE,
+establish ordering guarantees under heavy-tailed structural causal
+models and provide a financial application. Their latent-confounder
+robustness concerns a specified independent-innovation model and an
+admissible ancestral order. \citet{Pasche2023} demonstrate finite-sample
+confounding and develop conditional-marginal estimators for observed
+confounders. \citet{Cooley2019} characterize extremal principal
+components and show that principal-component representations need not be
+asymptotically independent. The presence of common factors and the
+distinction between orthogonality and independence are therefore
+established foundations.
+
+Financial cross-correlation studies identify a collective market eigenmode and sector-related structure \citep{Laloux1999,Plerou2000,Plerou2002,Rosenow2003}. Hierarchical and network representations connect dependence matrices to economic taxonomy \citep{Mantegna1999,Tumminello2010}. Heavy-tailed price fluctuations and their scaling motivate examination of extremes rather than covariance alone \citep{Cont2001,Gopikrishnan1999}. Factor-based tail dependence also has a substantial literature \citep{Malevergne2002}. Multivariate extreme-value models characterize financial tail association \citep{Longin2001,Poon2004}, and sparse extremal structures support high-dimensional dependence analysis \citep{Engelke2021}. Connectedness and systemic-risk networks offer complementary descriptions of collective financial fluctuations \citep{Billio2012,Diebold2014}. We study a different question: how subtraction of a collective mode changes the extremal response of the resulting finite system.
+
+The issue examined here is the factor score constructed from the outcome
+panel itself. Such a score contains the assets' idiosyncratic
+innovations. Removing its fitted component can redistribute one asset's
+innovation across the residual coordinates, even when the loading
+direction is known. We extend the closed-form expression of \citet{Gnecco2021} for the two-sided coefficient from structural causal models to arbitrary linear residual maps, and derive a joint dimension--threshold scaling law for internal factor removal. The two iterated limits follow as endpoint regimes. We then characterize an
+exposure-sorted EASE output from a fully symmetric dependence matrix.
+These results identify specific consequences of factor construction and
+the ordering criterion rather than introduce a new causal discovery
+algorithm.
+
+In a financial network, the market mode represents collective
+fluctuations, while sectoral modes capture more localized co-movement.
+The dependence remaining after subtraction of the market mode is often
+used to characterize network structure. Our results show that the
+subtraction itself can change the extremal network, even when the common
+mode is known. This links the choice of collective-mode representation
+to the interpretation of directional order.
+
+The empirical study examines these distinctions in Vietnamese equity
+data. It checks known-ancestry preservation in simulations, corrects
+pairwise comparisons and examines how exposure ordering changes with
+basket size. Factor methods with strictly past-only training,
+delayed-response diagnostics and comparisons with financial risk
+networks are reported in the Supplementary material. Within-sector
+residual dependence persists,
+whereas evidence for individual transmission directions is weaker after
+these checks. The main contributions are (i) an extension of the known tail-coefficient formula to residual maps that need not represent a causal model, which shows that internal factor removal saturates the coefficient, including under heterogeneous loading-space projections; (ii) a joint-limit theorem identifying the finite-size crossover and its numerical evaluation; and (iii) an analysis of exposure ordering and residual sector organization, supported by threshold sensitivity and directional diagnostics. Section~\ref{internal-factor-removal-and-extremal-ordering} develops the theory, Section~\ref{data-and-empirical-methods} describes the data and methods, and Section~\ref{results} reports the numerical and empirical evidence. Proofs are collected in the appendix.
+
+\section{Internal factor removal and extremal
+ordering}\label{internal-factor-removal-and-extremal-ordering}
+
+\subsection{The coefficient and its
+interpretation}\label{the-coefficient-and-its-interpretation}
+
+We use the two-sided causal tail coefficient introduced by \citet[Section~4.1, Eqs.~(10)--(11)]{Gnecco2021}, restated here in our notation. Let $Y=(Y_1,\dots,Y_p)$ have continuous marginal distribution functions $H_i$, and let $h(v)=|2v-1|$. The value $h(H_j(Y_j))$ is close to one when $Y_j$ is extreme in either tail and close to zero when $Y_j$ is near its median. For a quantile threshold $u\in(1/2,1)$, the coefficient averages this response over upper- and lower-tail extremes of $Y_i$:
+\begin{equation}\label{eq:psi}
+\Psi_{ij}(u;Y)=\frac12 E[h(H_j(Y_j))\mid H_i(Y_i)>u]+\frac12 E[h(H_j(Y_j))\mid H_i(Y_i)<1-u].
+\end{equation}
+The first index is the source (conditioning) variable and the second is the target. The causal tail coefficient of \citet{Gnecco2021} is the limit
+\begin{equation}\label{eq:psi-limit}
+\Psi_{ij}(Y)=\lim_{u\uparrow1}\Psi_{ij}(u;Y),
+\end{equation}
+whenever it exists. We keep the threshold $u$ explicit because the scaling results below concern its joint behavior with $p$. We refer to both quantities as the two-sided coefficient; when $Y$ is a vector of factor residuals, they measure extremal dependence and carry no causal interpretation by themselves. If $Y_i$ and $Y_j$ are independent, $H_j(Y_j)$ is uniform on $(0,1)$ given $Y_i$, so both the fixed-threshold and limiting values equal $1/2$.
+
+EASE \citep{Gnecco2021} converts a matrix $M$ of such pairwise coefficients into an ordering. For a set $S$ of remaining nodes, each $j\in S$ receives the score
+\begin{equation}\label{eq:ease-score}
+s_j(S)=\max_{i\in S,\,i\ne j}M_{ij},
+\end{equation}
+the largest coefficient with $j$ as target. EASE selects a node minimizing $s_j(S)$, removes it from $S$ and repeats until a single node remains, which is appended last. An ordering alone does not select individual structural edges.
+
+\subsection{Shared-source tail weights}\label{sec:shared}
+\begin{proposition}[Linear source representation]\label{prop:shared}
+Let $Y=AZ$ for a fixed finite real matrix $A$ with nonzero rows and independent, continuous, symmetric sources $Z_\ell$. Suppose $\Pr(Z_\ell>x)\sim c_\ell L(x)x^{-\alpha}$ with $c_\ell>0$, a common slowly varying function $L$ and $\alpha>0$. Assume continuous marginal CDFs. Then, for distinct coordinates,
+\begin{equation}\label{eq:shared}
+\Psi_{ij}(Y)=\frac12+\frac12\frac{\sum_{\ell:a_{j\ell}\ne0}c_\ell|a_{i\ell}|^\alpha}{\sum_\ell c_\ell|a_{i\ell}|^\alpha}.
+\end{equation}
+\end{proposition}
+Proposition~\ref{prop:shared} extends Lemma~2 of \citet{Gnecco2021}. In a linear structural causal model, $A$ collects the total causal effects, the nonzero entries of a row identify the ancestors of the corresponding variable, and~\eqref{eq:shared} reduces to their expression when the upper and lower tail constants coincide. Here $A$ may be any fixed matrix with nonzero rows, including a singular projection, so the result covers residual maps that do not represent a causal DAG. The argument uses the same one-large-jump principle for heavy-tailed linear models \citep{Resnick2007}. In particular, saturation occurs precisely when the support of the conditioning row is contained in that of the target row. A source exclusive to the conditioning row contributes the independent value $1/2$; a shared source contributes one, irrespective of its coefficient sign.
+
+For a heterogeneous factor model $X=BF+\varepsilon$, a deterministic residual map $M$ has source matrix $A=[MB,\,M]$. Equation~\eqref{eq:shared} therefore accounts for retained factor shocks and redistributed idiosyncratic shocks simultaneously. For an orthogonal projection onto the complement of a known loading space, $MB=0$. In the one-factor case with nonzero loadings $b_i$ and $p\ge2$, $M=I-bb^T/(b^Tb)$ has nonzero off-diagonal entries and positive diagonals, so all residual pairs saturate under the independent common-index assumptions. This is a known-loading projection, not a claim that arbitrary heterogeneous population covariance-PCA recovers the loading space. With multiple factors, the zero pattern of $M$ determines which pairs saturate when $MB=0$ and all idiosyncratic source tail weights are positive.
+
+\subsection{Residualization changes the fixed-dimensional
+target}\label{residualization-changes-the-fixed-dimensional-target}
+
+Consider $p\ge2$ assets that load equally on one common factor and have no directed edges between them,
+\begin{equation}\label{eq:model}
+X_i=F+\varepsilon_i,\qquad i=1,\dots,p,
+\end{equation}
+where $F,\varepsilon_1,\dots,\varepsilon_p$ are independent and centered, with $\operatorname{Var}(F)=\sigma_F^2>0$ and $\operatorname{Var}(\varepsilon_i)=\sigma_\varepsilon^2>0$. We compare three ways of removing $F$.
+
+\emph{True-factor removal.} If $F$ is observed, subtracting it recovers the idiosyncratic shocks exactly:
+\begin{equation}\label{eq:oracle}
+R_i^{F}=X_i-F=\varepsilon_i.
+\end{equation}
+
+\emph{Population PCA.} The covariance matrix of $X$ is $\sigma_F^2\mathbf1\mathbf1^T+\sigma_\varepsilon^2I$, where $\mathbf1$ is the vector of ones, and its leading unit eigenvector is $p^{-1/2}\mathbf1$. Projecting out this direction subtracts the cross-sectional mean:
+\begin{equation}\label{eq:pca}
+R_i^{P}=X_i-\frac1p\sum_{\ell=1}^{p}X_\ell
+=\Bigl(1-\frac1p\Bigr)\varepsilon_i-\frac1p\sum_{\ell\ne i}\varepsilon_\ell.
+\end{equation}
+The factor cancels, but every other asset's shock enters $R_i^P$ with weight $-1/p$.
+
+\emph{Population leave-one-out (LOO) regression.} Here the factor proxy for asset $i$ is the average of the other assets, $\bar X_{-i}=(p-1)^{-1}\sum_{\ell\ne i}X_\ell$. The population slope from regressing $X_i$ on this proxy is
+\begin{equation}\label{eq:loo-slope}
+b_p=\frac{\operatorname{Cov}(X_i,\bar X_{-i})}{\operatorname{Var}(\bar X_{-i})}
+=\frac{\sigma_F^2}{\sigma_F^2+\sigma_\varepsilon^2/(p-1)}\in(0,1),
+\end{equation}
+and the corresponding residual is
+\begin{equation}\label{eq:loo}
+R_i^{L}=X_i-b_p\bar X_{-i}
+=(1-b_p)F+\varepsilon_i-\frac{b_p}{p-1}\sum_{\ell\ne i}\varepsilon_\ell.
+\end{equation}
+Because $b_p<1$, a fraction of the factor remains, and every other asset's shock enters with weight $-b_p/(p-1)$.
+
+\begin{proposition}[Equal-loading residual maps]\label{prop:equal}
+In model~\eqref{eq:model}, suppose that $\varepsilon_1,\dots,\varepsilon_p$ are identically distributed, and that $F$ and $\varepsilon_i$ are symmetric with continuous, strictly positive densities and regularly varying tails with common index $\alpha>2$, a common slowly varying factor and positive tail constants. Then, for every fixed $p\ge2$ and all $i\ne j$,
+\begin{equation}\label{eq:equal}
+\Psi_{ij}(R^{F})=\frac12,
+\qquad
+\Psi_{ij}(R^{P})=\Psi_{ij}(R^{L})=1.
+\end{equation}
+\end{proposition}
+
+By~\eqref{eq:pca} and~\eqref{eq:loo}, every idiosyncratic source has a
+nonzero coefficient in every internal residual. When one source generates an extreme residual, it also drives
+the magnitude of the other residuals to infinity. Opposite signs do not
+prevent saturation because the coefficient uses both tails. The proof
+follows the one-large-jump decomposition for finitely many independent
+regularly varying sources and is given in Appendix~\ref{proof-details}. In contrast,
+true-factor residuals remain independent. The transformed distributions
+need not satisfy the original independent-innovation assumptions, so
+this result does not contradict the EASE consistency theorem.
+
+PCA residuals have a linear sum constraint, but the LOO example is not
+restricted to singular transformations. Its map on the asset vector has
+eigenvalues $1-b_p$ and $1+b_p/(p-1)$, both
+nonzero. For either residual map, negative ordinary correlations coexist
+with maximal limiting two-sided response. Saturation is not
+comonotonicity and is not an intervention effect between the original
+assets.
+
+\subsection{Joint dimension and threshold scaling}\label{sec:scaling}
+Write $H$ for the idiosyncratic shock CDF and $q(u)=H^{-1}(u)$. Let $Z_\alpha$ be independent of $\varepsilon$ and satisfy $\Pr(Z_\alpha>z)=z^{-\alpha}$ for $z\ge1$.
+\begin{theorem}[Finite-size crossover]\label{thm:scaling}
+Under the assumptions of Proposition~\ref{prop:equal}, let $p\to\infty$ and $u_p\uparrow1$ such that $q(u_p)/p\to\lambda\in[0,\infty]$. For either population PCA or LOO residuals,
+\begin{equation}\label{eq:joint}
+\lim_{p\to\infty}\Psi_{12}(u_p;R^{(p)})=\mathcal{G}(\lambda),
+\qquad
+\mathcal{G}(\lambda)=E\bigl[|2H(\varepsilon-\lambda Z_\alpha)-1|\bigr]
+\end{equation}
+for finite $\lambda$, with $\mathcal{G}(0)=1/2$ and $\mathcal{G}(\infty)=1$. If the shock density is symmetric and strictly decreasing on the positive half-line, $\mathcal{G}$ is strictly increasing for positive finite $\lambda$.
+\end{theorem}
+The scale arises because the dominant source of an extreme in coordinate 1 is its own shock; the projection transmits that shock to coordinate 2 with amplitude asymptotic to $1/p$. The target therefore retains a typical idiosyncratic fluctuation plus an extreme offset of order $q(u_p)/p$. For a pure power tail with constant $c$, the crossover occurs when $1-u_p$ is of order $p^{-\alpha}$; for general regular variation the slowly varying term must be retained. The curve is distribution-dependent. For each fixed shock law, bounded convergence gives continuity on $[0,\infty]$. This is population finite-size scaling, distinct from estimation error when the number of extreme observations is small.
+
+\begin{corollary}[Noncommuting limits]\label{cor:limits}
+For either residual map in Proposition~\ref{prop:equal},
+\begin{equation}\label{eq:limits}
+\lim_{p\to\infty}\lim_{u\uparrow1}\Psi_{12}(u;R^{(p)})=1,
+\qquad
+\lim_{u\uparrow1}\lim_{p\to\infty}\Psi_{12}(u;R^{(p)})=\tfrac12.
+\end{equation}
+\end{corollary}
+For fixed $p$, Proposition~\ref{prop:shared} gives saturation. For fixed $u$, increasing $p$ makes the two residuals converge jointly to independent shocks, giving the reverse limit. Theorem~\ref{thm:scaling} resolves the simultaneous regime in which neither iterated limit describes the entire transition.
+
+\subsection{An exposure ordering without directional
+asymmetry}\label{an-exposure-ordering-without-directional-asymmetry}
+
+Suppose that the pairwise coefficients depend only on the product of the two assets' loadings. Let $p\ge3$, let the loadings be positive and strictly ordered, and let $g$ be a strictly increasing function of the loading product such that
+\begin{equation}\label{eq:product}
+M_{ij}=g(a_ia_j)=M_{ji}\quad(i\ne j),\qquad 0<a_1<\cdots<a_p.
+\end{equation}
+Every directional difference $M_{ij}-M_{ji}$ is then zero, so $M$ carries no directional information. EASE nevertheless returns an ordering determined by the loadings.
+
+\begin{proposition}[Symmetric exposure ordering]\label{prop:order}
+Under~\eqref{eq:product}, EASE selects nodes $1,2,\dots,p-2$ in that order, that is, by increasing loading. The final two nodes, $p-1$ and $p$, have equal scores and may occur in either order.
+\end{proposition}
+
+To see this, suppose that nodes $1,\dots,k-1$ have been removed, so that $S_k=\{k,\dots,p\}$ remains, with $k\le p-2$. Since $g$ is increasing, the maximum in~\eqref{eq:ease-score} is attained at the largest-loading node other than $j$:
+\begin{equation}\label{eq:order-score}
+s_j(S_k)=
+\begin{cases}
+g(a_ja_p), & k\le j\le p-1,\\
+g(a_{p-1}a_p), & j=p.
+\end{cases}
+\end{equation}
+The unique minimum is at $j=k$, and induction on $k$ gives the ordering. When only $p-1$ and $p$ remain, both scores equal $g(a_{p-1}a_p)$. The gap between the smallest and second-smallest scores at step $k$ is $g(a_{k+1}a_p)-g(a_ka_p)$, so the smallest selection margin is
+\begin{equation}\label{eq:margin}
+\Delta=\min_{1\le k\le p-2}\bigl\{g(a_{k+1}a_p)-g(a_ka_p)\bigr\}>0.
+\end{equation}
+A perturbation of $M$ with maximum entrywise error below $\Delta/2$ preserves the selected prefix $1,\dots,p-2$. When $M$ is computed at a fixed threshold $u$, $\Delta$ depends on $u$ and may shrink as $u\uparrow1$.
+
+Gaussian factor models and Student-t models formed by a common Gaussian
+scale mixture supply fixed-threshold examples: the pair parameter is the
+product of positive standardized loadings, and the two-sided coefficient
+is symmetric and increases with that parameter. Appendix~\ref{proof-details} proves the
+required monotonicity. The shared-scale model differs from independent
+heavy-tailed additive shocks. Its standardized loading is also not
+automatically the empirical LOO regression loading. These examples are
+distinct from the established row-constant additive-noise coefficient,
+which can produce a descending population tail-share order.
+
+\section{Data and empirical
+methods}\label{data-and-empirical-methods}
+
+\subsection{Equity panels and marginal
+filtering}\label{equity-panels-and-marginal-filtering}
+
+The main panel contains 60 assets and 2,103 common dates from 5 June
+2018 to 25 November 2026. Daily price, volume and VN-Index files were
+archived on 25-26 November 2026; the recorded download pipeline uses
+vnstock with VCI prices. Sector classifications and listing metadata
+follow the project reference table. Positive closing prices are used to
+form log returns, and explicit listing dates are applied where
+available. The complete-date intersection defines the main analysis
+calendar.
+
+Constant-mean GARCH(1,1) models with Student-t innovations are fitted to
+returns expressed in percentage points, following the volatility-model
+framework of \citet{Bollerslev1986}. The main extremal analyses use
+standardized innovations. The reconstructed panel reproduces the saved
+raw coefficient matrix to a maximum absolute difference of 4.53 times 10
+to the minus five. All reconstructed full-panel and forward-fold GARCH
+fits report convergence. These checks establish numerical agreement with the archived panel.
+
+The panel follows the selected securities across their available price histories, including observations before HOSE transfers where present. Large firm-specific price movements are retained in the main analysis; they are part of the extremal behavior of interest. The nested-basket
+experiment uses 20, 60 and 100 assets on 1,201 common dates from 4
+January 2022 to 25 November 2026. Supplemental assets are selected by
+coverage and 2022-2023 turnover from the available candidate files. The
+100-stock basket is not official VN100 membership, and its selection
+period overlaps the comparison sample.
+
+\subsection{Pairwise inference and sector
+concentration}\label{pairwise-inference-and-sector-concentration}
+
+Coefficients are computed with a rank-based empirical estimator following \citet{Gnecco2021}. The main tail count is the sample size raised to the power 0.35 and
+rounded down, with the existing estimator convention for rank ties and
+diagonal exclusion. The full-panel asymmetry analysis considers all
+1,770 unordered pairs and raw innovations, LOO residuals and
+market-lag-adjusted innovations, from which market innovations at lags
+zero to two are removed.
+The common lag-aligned sample contains 2,101 dates. The analysis uses circular blocks of 20 dates and 4,999 replicates, refitting the factor adjustment within bootstrap samples on the standardized innovations; GARCH is not refitted within each replicate. Blocks of 10 and 40 use 999
+replicates for sensitivity. BH, Holm and centered simultaneous max-T
+corrections are reported, following the multiple-comparison targets of
+\citet{Benjamini1995} and \citet{Holm1979}.
+\[
+D_{ij}=\widehat\Psi_{ij}-\widehat\Psi_{ji}
+\]
+
+This bootstrap procedure is approximate inference for zero asymmetry,
+not an exact test of structural noncausality. Its small-dimension
+simulation audit is reported with the result. This qualification is
+relevant because \citet{Pasche2023} warn about discrete
+extreme-coefficient bootstrap distributions at realistic sample sizes.
+Sector concentration is tested separately by permuting sector labels
+over assets while preserving sector sizes. Nine summaries combine three
+periods with top-pair counts 12, 50 and 100; Holm correction is applied
+over those summaries. No directional causal interpretation is assigned
+to the sector-label association.
+
+\subsection{Supplementary analyses}\label{supplementary-analyses}
+
+Four further analyses are documented in the Supplementary material because they address questions other than the finite-size effect of factor removal: factor methods trained only on past observations, including autoencoders (Section~S1); delayed tail responses of the Granger type (Section~S2); retrospective prediction from selected source tails (Section~S3); and comparisons with financial risk networks, together with the treatment of ties (Section~S4). Their outcomes are summarized in Section~\ref{supplementary-diagnostics}.
+
+\section{Results}\label{results}
+
+\subsection{Internal removal in models with independent
+shocks}\label{internal-removal-in-models-with-independent-shocks}
+
+The auxiliary projection experiment uses independent Student-t(3) factor
+and idiosyncratic shocks with equal unit loadings, dimensions 3, 10 and
+30, and sample sizes 2,103, 20,000 and 200,000. The population
+projection and population regression coefficients are known; they are
+not fitted PCA estimates. For dimension 3, mean pairwise two-sided
+coefficients after PCA projection rise from 0.9025 to 0.9738 and 0.9939,
+while true-factor residuals remain near one half. LOO values rise from
+0.8058 to 0.9193 and 0.9785. At dimension 30, PCA projection values are
+0.5081, 0.5224 and 0.5642. Figure \ref{fig:1} illustrates both the
+asymptotic target and the slower finite-sample manifestation at larger
+dimension.
+
+In separate 20-variable simulations with known sparse ancestry, raw
+ordering error is sensitive to common-factor nonlinearity. With
+transmission coefficient 0.4, mean reversed-ancestry fractions are 45.8,
+22.1 and 1.25 percent at nonlinearity settings minus 0.8, zero and plus
+0.8. Factor removal reduces these errors in the simulated settings.
+The target-hidden autoencoder (AE; Section~S1 of the Supplementary material) preserves the tested ancestral constraints but removes
+market-tail dependence less effectively than some alternatives. Figure
+\ref{fig:3} shows why a single residual-dependence metric is
+insufficient for choosing the preprocessing method.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_1}
+\caption{Internal factor removal changes extremal dependence. Independent Student-t(3) factor and idiosyncratic shocks with equal unit loadings. Population covariance-PCA projection and population LOO regression are compared with true-factor residuals. The statistic averages the two directions of one exchangeable pair. Sample sizes are 2,103, 20,000 and 200,000, with tail counts obtained by rounding down the sample-size power 0.35 and 100, 50 and 20 replicates. Error bars show 1.96 Monte Carlo standard errors. Dotted and dashed lines indicate the fixed-dimensional tail limits 1 and 0.5. This unbounded-model example has no GARCH estimation or price clipping.}
+\label{fig:1}
+\end{figure}
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_4}
+\caption{Preservation of known ancestry in factor simulations. Fraction of known ancestral constraints reversed by the recovered order in 20-stock simulations, n=2,400, using 1,200 training and 1,200 evaluation observations. Three common-factor nonlinearities and transmission coefficient 0.4 are shown, with 30 replicates per setting. Error bars show 1.96 Monte Carlo standard errors. The error is an ordering diagnostic, not SID or edge-selection accuracy; it is undefined for the empty graph.}
+\label{fig:3}
+\end{figure}
+
+\subsection{Numerical evaluation of the crossover}\label{sec:simscaling}
+We independently evaluate the joint-limit prediction using Student-$t$ shocks with three and five degrees of freedom, population PCA, dimensions $5,20,80$, and six physical thresholds $x=p\lambda$ with $\lambda=0.1,0.25,0.5,1,2,4$. Symmetry makes the upper-tail expectation equal to the two-sided coefficient at $u=\Pr(R_1\le x)$. By the tail equivalence established in the proof of Theorem~\ref{thm:scaling}, $x/p$ is asymptotically the same scaling coordinate as $q(u)/p$.
+
+At each configuration, 40,000 importance draws estimate the conditional response and 200,000 independent unconditional draws estimate the target marginal CDF. The proposal is a mixture of source-specific truncated Student-$t$ laws. If $R_1=\sum a_\ell\varepsilon_\ell>x$, either the own contribution exceeds $x/2$ or one of the other contributions exceeds $x/[2(p-1)]$. Thus the mixture covers the conditioning event. We use mixture likelihood-ratio weights, not the limiting conditional law, to estimate the finite-$p$ response. The theoretical curve is integrated by 500,000 independent pairs of shocks and Pareto overshoots. The scripts and all 48 numerical records (36 finite-size configurations and 12 limit-curve points) accompany the manuscript.
+
+Across the six thresholds, the mean absolute discrepancy from the limiting curve for Student-$t(3)$ is 0.0395, 0.0071 and 0.0021 at the three dimensions; for Student-$t(5)$ it is 0.0357, 0.0088 and 0.0064. The crossover is smooth and the deviations generally decrease with dimension (Figure~\ref{fig:scaling}). The smallest importance effective sample size is 1,029. The plotted pointwise Monte Carlo intervals condition on the independently estimated marginal CDF and do not include its sampling error.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=\linewidth]{Figure_2}
+\caption{Finite-size crossover for population PCA under independent Student-$t$ shocks. Curves connect six threshold-to-dimension ratios. Dashed curves denote the joint-limit prediction. Error bars show 1.96 Monte Carlo standard errors conditional on the marginal reference sample.}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Sector dependence is more persistent than pair
+directions}\label{sector-dependence-is-more-persistent-than-pair-directions}
+
+\begin{table}[width=\linewidth,cols=5,pos=!htbp]
+  \caption{Within-sector dependence after LOO factor removal}
+  \label{tab:sector}
+  \begin{tabular*}{\tblwidth}{@{} LCCCC @{}}
+    \toprule
+    Period & Top 12 same sector & Top 50 same sector & Expected in top 50 & Holm p \\
+    \midrule
+    Full & 12 & 34 & 6.6184 & 0.0009 \\
+    2018 to 2023 & 12 & 25 & 6.6489 & 0.0009 \\
+    2024 to 2026 & 12 & 40 & 6.6396 & 0.0009 \\
+    \bottomrule
+  \end{tabular*}
+
+  \smallskip
+  \parbox{\tblwidth}{\footnotesize Permutation of stock sector labels preserving sector sizes; 9,999
+replicates; Holm over nine period and top-pair summaries.}
+\end{table}
+
+The twelve strongest unordered LOO-residual pairs are all within sector
+in the full panel and in each subperiod. Among the top fifty,
+within-sector counts are 34, 25 and 40, compared with permutation
+expectations around 6.6. The Holm-adjusted permutation p value is 0.0009
+for these summaries. Figure \ref{fig:4} presents this persistent
+association. An omitted sector factor can produce the same association,
+so it is interpreted as within-sector residual extremal dependence.
+
+The supplementary material reports a single-asset edge-deletion sensitivity check on the saved network.
+
+The main full-family asymmetry analysis rejects no pair under BH 5
+percent, Holm 5 percent or max-T 5 percent for raw, LOO or
+market-lag-adjusted innovations. The previously selected VHC-ANV,
+HPG-HSG, MBB-VPB, HPG-NKG and TCB-VPB directions are therefore not
+confirmed. Figure \ref{fig:5} gives the simultaneous intervals. One LOO
+pair passes nominal max-T in the block-40 sensitivity, but does not
+persist at blocks 10 or 20. In the 10-variable oracle and known-factor
+calibration, observed null family rejection rates are 6 and 7 percent,
+with 100 replicates; power for a strong coefficient 0.4 is 83 and 85
+percent. This does not establish exact family control at dimension 60 or
+rule out weaker transmission.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_5}
+\caption{Within-sector residual extremal dependence across periods. Number of within-sector pairs among the top 50 unordered LOO-residual dependence pairs, compared with the expectation under stock-label permutations that preserve sector sizes. The full panel has 2,103 dates; the two subperiods have 1,383 and 720. There are 9,999 permutations. Holm correction is applied over nine period and pair-count summaries. The association concerns sector labels and extremal dependence, not directional causality.}
+\label{fig:4}
+\end{figure}
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_6}
+\caption{Simultaneous uncertainty for previously selected asymmetric pairs. LOO-residual tail asymmetry in the previously reported directions, with simultaneous max-T 95 percent intervals over the full family of 1,770 unordered pairs. The main analysis uses blocks of 20 dates and 4,999 bootstrap replicates. None of the five pairs is confirmed under the main simultaneous, Holm or BH 5 percent analysis. The resampling inference is approximate and tests zero asymmetry rather than the absence of a structural edge.}
+\label{fig:5}
+\end{figure}
+
+\subsection{Dimension and basket composition}\label{dimension-and-basket-composition}
+
+\begin{table}[width=\linewidth,cols=4,pos=!htbp]
+  \caption{Nested baskets at the same dates and tail threshold}
+  \label{tab:nested}
+  \begin{tabular*}{\tblwidth}{@{} LLCC @{}}
+    \toprule
+    Stocks & Method & Order loading rho & Common20 agreement \\
+    \midrule
+    20 & Raw & 0.4632 & 1.0000 \\
+    20 & LOO & -0.1173 & 1.0000 \\
+    20 & PCA & -0.3850 & 1.0000 \\
+    60 & Raw & 0.7091 & 0.8842 \\
+    60 & LOO & 0.1752 & 0.8000 \\
+    60 & PCA & 0.1415 & 0.6105 \\
+    100 & Raw & 0.7282 & 0.8684 \\
+    100 & LOO & 0.3622 & 0.6895 \\
+    100 & PCA & 0.3600 & 0.5474 \\
+    \bottomrule
+  \end{tabular*}
+
+  \smallskip
+  \parbox{\tblwidth}{\footnotesize n=1,201; k=11; 2022 to 2026. Agreement is the fraction of concordant
+pairwise orders on the original 20 stocks. The added 100-stock basket is
+not official VN100.}
+\end{table}
+
+At the common threshold and dates, the raw position-loading Spearman
+correlations are 0.4632, 0.7091 and 0.7282 for dimensions 20, 60 and
+100. The raw pair-order agreement on the original twenty stocks remains
+0.8842 and 0.8684 after expansion. Residual orders are less stable: LOO
+agreements are 0.8000 and 0.6895, and PCA agreements 0.6105 and 0.5474.
+Figure \ref{fig:6} shows that persistence of a raw exposure ordering
+does not imply invariance of the ordering after internal factor removal.
+
+\begin{table}[width=.8\linewidth,cols=5,pos=!htbp]
+\caption{Threshold sensitivity of exposure-order Spearman correlations on the common 1,201-date panel.}\label{tab:threshold}
+\begin{tabular*}{\tblwidth}{@{} LLCCC @{}}
+\toprule
+$\nu$ & Method & $p=20$ & $p=60$ & $p=100$ \\
+\midrule
+0.30 & RAW & 0.4556 & 0.7197 & 0.7016 \\
+0.30 & LOO & -0.1083 & 0.3100 & 0.4624 \\
+0.30 & PCA & -0.2271 & 0.2536 & 0.3779 \\
+0.35 & RAW & 0.4632 & 0.7091 & 0.7282 \\
+0.35 & LOO & -0.1173 & 0.1752 & 0.3622 \\
+0.35 & PCA & -0.3850 & 0.1415 & 0.3600 \\
+0.40 & RAW & 0.7835 & 0.7724 & 0.7738 \\
+0.40 & LOO & -0.0932 & 0.3155 & 0.4444 \\
+0.40 & PCA & -0.2301 & 0.2712 & 0.4024 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:threshold} extends the comparison to $k=\lfloor n^\nu\rfloor$ for $\nu=0.30,0.35,0.40$. Raw correlations remain positive across all configurations, but their increase with basket size is not universal: at $\nu=0.40$ they are nearly constant (0.7835, 0.7724, 0.7738). Residual rankings are more sensitive to basket composition. The nested real-market baskets vary both dimension and composition, so these observations are not an empirical estimate of the equal-loading population crossover.
+
+\begin{figure}[pos=!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_7}
+\caption{Dimension sensitivity on a common set of trading dates. Nested 20, 60 and 100 stock baskets on the same 1,201 dates from 4 January 2022 to 25 November 2026, with tail count 11. The left panel compares EASE positions with LOO loading estimates; the right panel compares pair-order agreement on the original 20 stocks. The 100-stock basket is a supplemental selection from available data, not official VN100 membership. The panels follow selected securities over their available price histories.}
+\label{fig:6}
+\end{figure}
+
+\subsection{Supplementary diagnostics}\label{supplementary-diagnostics}
+
+The supplementary analyses do not strengthen the evidence for individual directions. In the tail-Granger diagnostic, only raw innovations at horizon one pass the global count test after Holm adjustment over nine configurations (adjusted $p=0.009$); no configuration has a pair rejected at the BH 10 percent level, and none of the leave-one-out or market-lag-adjusted global tests passes 5 percent. Adding the source-tail indicator to a logistic baseline does not reliably improve next-day prediction: the 95 percent intervals for the Brier and log-loss improvements both include zero. Among factor methods trained on past observations, a one-factor nonlinear autoencoder lowers market-tail deviation from 0.1133 for PCA to 0.1033 with essentially unchanged reconstruction $R^2$, an advantage that does not persist when the target is hidden. Sections~S1--S4 of the Supplementary material give the details, including the comparison with Delta CoVaR, Diebold--Yilmaz and TENET networks.
+
+\section{Discussion}\label{discussion}
+
+The theoretical analysis distinguishes a factor known as an
+external variable from a factor score containing panel innovations. It
+goes beyond a generic warning about remaining tail dependence by
+applying the shared-source formula to residual maps and establishing two noncommuting limits and the intervening finite-size crossover. The symmetric-matrix result identifies a separate
+mechanism for an ordered output that requires no directional asymmetry.
+These are model results with explicit conditions; the empirical study
+does not identify either example as the unique data-generating process
+of Vietnamese equities.
+
+A factor method can lower residual market response while changing the
+innovation structure relevant to the downstream causal target.
+Reconstruction and target-hidden comparisons (Section~S1 of the Supplementary material) should therefore accompany,
+rather than replace, checks against known ancestry in simulation and
+model-null calibration. Target exclusion does not remove every
+contaminated-peer mechanism, as population LOO demonstrates. The present
+results provide no consistency proof for fitted autoencoders, fitted factors with estimated loadings at joint increasing dimension, or the entire GARCH
+preprocessing pipeline.
+
+Observed daily price limits add a different identification constraint.
+Ideal simple-return limits of plus or minus 7 percent correspond to log
+limits approximately minus 0.07257 and plus 0.06766, with
+reference-price, tick-size and corporate-action qualifications. Clipping
+is not a strictly increasing transformation and loses latent order
+information at the boundary. Student-t marginal fit and a spike near the
+limit do not establish regular variation of an unobserved unrestricted
+return. Innovation filtering changes scale but does not automatically
+establish the structural tail assumptions. The unbounded counterexamples
+are therefore separated from the finite-threshold market analysis.
+
+The most persistent market result is within-sector residual dependence.
+It can reflect economic linkages, unremoved sector exposure or the
+effect of internal factor construction. The current evidence does not
+distinguish these explanations through interventions. Pairwise
+nonrejection is also compatible with limited power and approximate
+extreme resampling.
+
+\section{Conclusion}\label{conclusion}
+
+Internal factor removal can change the population target of extremal
+causal analysis even when the common-factor direction is known. In a
+symmetric regularly varying factor model, covariance-PCA and LOO
+residualization saturate the limiting two-sided coefficient at fixed
+dimension, whereas observed-factor subtraction yields independent residuals. The crossover is governed by the ratio of shock quantile to dimension; its endpoint regimes explain the noncommuting limits. A symmetric
+product matrix can also produce an exposure-sorted EASE prefix without
+directional asymmetry. In Vietnamese equity panels, raw exposure
+ordering and within-sector residual dependence are more persistent than
+evidence for specific transmission directions. These findings support
+treating ordering, residual dependence and directional identification as
+separate empirical claims.
+
+%% ======================================================================
+%% PHỤ LỤC
+%% ======================================================================
+\appendix
+\counterwithin{equation}{section}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\section{Proofs}\label{proof-details}
+\subsection{Shared-source formula and the residual maps}
+\begin{proof}[Proof of Proposition~\ref{prop:shared}]
+The one-large-jump decomposition for a fixed finite linear form of independent regularly varying sources gives
+\[
+\Pr(Y_i>x)\sim L(x)x^{-\alpha}\sum_\ell c_\ell|a_{i\ell}|^\alpha.
+\]
+For any nonzero $a_{i\ell}$, conditional on $a_{i\ell}Z_\ell>x$, the remaining sources retain their unconditional joint law. The corresponding event contributes a fraction asymptotically equal to $c_\ell|a_{i\ell}|^\alpha/\sum_m c_m|a_{im}|^\alpha$ of the conditioning probability. To justify substitution of these events for $\{Y_i>x\}$, sandwich by source thresholds $(1\pm\delta)x$; simultaneous large jumps and cancellation have negligible probability relative to $L(x)x^{-\alpha}$, and regular variation makes the sandwich error vanish as $\delta\downarrow0$. This is the finite-sum one-large-jump principle \citep{Resnick2007}. If $a_{j\ell}\ne0$, $|Y_j|\to\infty$ in conditional probability and $h(H_j(Y_j))\to1$. If $a_{j\ell}=0$, $Y_j$ is independent of the source event and its rank is uniform, giving expectation $1/2$. The integrand is bounded, so the weighted sum converges. Symmetry gives the same lower-tail expectation. This proves~\eqref{eq:shared}.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:equal}]
+Apply Proposition~\ref{prop:shared} with sources $(F,\varepsilon_1,\dots,\varepsilon_p)$. For PCA, $\sigma_F^2>0$ makes the span of $\mathbf1$ the leading eigenspace of $\sigma_F^2\mathbf1\mathbf1^T+\sigma_\varepsilon^2I$, which gives~\eqref{eq:pca}. Its coefficients on $\varepsilon_1,\dots,\varepsilon_p$ are all nonzero and its coefficient on $F$ is zero. For LOO, $\operatorname{Cov}(X_i,\bar X_{-i})=\sigma_F^2$ and $\operatorname{Var}(\bar X_{-i})=\sigma_F^2+\sigma_\varepsilon^2/(p-1)$ give~\eqref{eq:loo-slope}. Since $0<b_p<1$, all coefficients in~\eqref{eq:loo}, including that on $F$, are nonzero. Under either map, residuals $i$ and $j$ therefore have the same source support, so the ratio in~\eqref{eq:shared} equals one and $\Psi_{ij}=1$. By~\eqref{eq:oracle}, the true-factor residuals $R_i^F$ and $R_j^F$ have disjoint supports, so the ratio is zero and $\Psi_{ij}=1/2$.
+\end{proof}
+
+\subsection{Uniform tail control and the crossover}
+\begin{proof}[Proof of Theorem~\ref{thm:scaling}]
+Let $\overline H(x)=1-H(x)$ and write $R_1=a_p\varepsilon_1+D_p$, where $a_p=1-1/p$ for PCA and $a_p=1$ for LOO. Here $D_p$ is independent of $\varepsilon_1$, a multiple of $\sum_{\ell=2}^p\varepsilon_\ell$ of absolute size at most $C/p$, plus (for LOO) $(1-b_p)F$ with $1-b_p=O(1/p)$. We first establish, along every sequence $p\to\infty$, $x\to\infty$, and for each fixed $\delta>0$,
+\begin{equation}\label{eq:negligible}
+\Pr(|D_p|>\delta x)=o(\overline H(x)).
+\end{equation}
+For the factor term, $|1-b_p|\le C/p$ and the common tail index give $\Pr(|(1-b_p)F|>\delta x/2)=O(p^{-\alpha+\eta}\overline H(x))$ for any fixed $0<\eta<\alpha$, by Potter bounds. For the sum, it suffices to control $\Pr(|\sum_{\ell=2}^p\varepsilon_\ell|>t)$ with $t=cpx$ for fixed $c>0$. Choose an integer $m>\alpha+2$ and truncate each summand at absolute value $y=t/m$ by replacing values outside $[-y,y]$ by zero. The probability of any truncation is bounded by $2p\overline H(y)=o(\overline H(x))$: Potter bounds give a ratio of order $p^{1-\alpha+\eta}$ for $0<\eta<\alpha-1$. The truncated variables are centered by symmetry, bounded by $y$, and have total variance $v\le p\sigma_\varepsilon^2$. Bennett's inequality \citep{Bennett1962} bounds the two-sided probability by $2\exp[-(v/y^2)((1+ty/v)\log(1+ty/v)-ty/v)]\le2(ev/(ty))^{t/y}$ (with zero variance treated trivially). This is $O((px^2)^{-m})=o(\overline H(x))$, since $x^{\alpha-2m}/L(x)\to0$ and $p^{-m}\le1$. The factor and sum union bound proves~\eqref{eq:negligible}. Related uniform large-deviation methods are discussed by \citet{Denisov2008}.
+
+Let $E_p=\{R_1>x\}$ and $A_p=\{\varepsilon_1>x\}$. On $|D_p|\le\delta x$, the two indicators can differ only when $\varepsilon_1$ lies between the smallest and largest of $x,(1-\delta)x/a_p,(1+\delta)x/a_p$. Regular variation, $a_p\to1$, and~\eqref{eq:negligible}, followed by $\delta\downarrow0$, yield $\Pr(E_p\triangle A_p)=o(\overline H(x))$. Hence $\Pr(R_1>x)\sim\overline H(x)$ along every such sequence, and conditional expectations of bounded functions given $E_p$ and $A_p$ differ by $o(1)$, uniformly over functions bounded by one.
+
+Write $H_p$ for the common residual marginal CDF. The law of large numbers and $b_p\to1$ give $R_i\Rightarrow\varepsilon_i$, so $H_p\to H$ uniformly. The quantile $x_p=H_p^{-1}(u_p)$ tends to infinity, and the tail equivalence just proved implies $\overline H(x_p)\sim1-u_p$. Regular variation with negative index implies $x_p/q(u_p)\to1$ (by comparison at $(1\pm\delta)q(u_p)$). Strictly positive continuous densities ensure the relevant quantiles are well defined.
+
+Conditional on $A_p=\{\varepsilon_1>x_p\}$, $\varepsilon_1/x_p\Rightarrow Z_\alpha$ and all other shocks retain their independent original laws. In both maps, $R_2=d_p\varepsilon_2-e_p\varepsilon_1/p+U_p$, where $d_p,e_p\to1$, and $U_p\to0$ in probability under $A_p$ by its independence of $\varepsilon_1$ and the vanishing peer-average and factor terms. Thus for finite $\lambda$, $R_2\mid A_p\Rightarrow\varepsilon-\lambda Z_\alpha$, with independent variables on the right. For $\lambda=\infty$, $R_2\mid A_p\to-\infty$ in probability because $\varepsilon_1/x_p\ge1$ and the remaining term is tight. Uniform convergence of $H_p$, boundedness and continuity of $h\circ H$, and the event substitution above prove~\eqref{eq:joint} for the upper tail. Symmetry gives the same lower tail. At $\lambda=0$ the probability integral transform gives one half; at infinity the response tends to one. Continuity of the curve on the extended nonnegative half-line follows by dominated convergence, using $0\le h\le1$ and the fact that $Z_\alpha$ is finite and positive almost surely.
+
+Finally, if the density is symmetric and strictly decreasing on $(0,\infty)$, the probability $\Pr(|\varepsilon-s|\le r)=H(s+r)-H(s-r)$ strictly decreases in $s>0$ for every $r>0$, by differentiation and symmetry. Hence $|\varepsilon-s|$ is strictly stochastically increasing with $s$. The response $|2H(y)-1|$ is strictly increasing in $|y|$. Conditioning on $Z_\alpha$ gives the asserted monotonicity.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:limits}]
+At fixed dimension apply Proposition~\ref{prop:equal}. At fixed $u$, the two residuals converge jointly to independent shocks and the marginal CDFs and fixed quantiles converge. Conditioning indicators have null-probability boundaries, with fixed conditioning probability $1-u$. Bounded convergence in distribution of the rank response times each indicator gives the independent value, which remains one half as $u\uparrow1$.
+\end{proof}
+
+\subsection{Scale mixtures and the symmetric ordering
+example}\label{scale-mixtures-and-the-symmetric-ordering-example}
+
+This subsection verifies the product form~\eqref{eq:product} for Gaussian scale mixtures at a fixed threshold $u\in(1/2,1)$. Let
+\begin{equation}\label{eq:mixture}
+Y_i=WZ_i,\qquad Z_i=a_iF+\sqrt{1-a_i^2}\,\xi_i,\qquad 0<a_i<1,
+\end{equation}
+where $F,\xi_1,\dots,\xi_p$ are independent standard Gaussian variables and the common scale $W>0$ is independent of them. The Gaussian factor model has $W\equiv1$, and the Student-t model with $\nu$ degrees of freedom has $W=(\nu/\chi^2_\nu)^{1/2}$. For $i\ne j$, the pair $(Z_i,Z_j)$ has correlation $\rho=a_ia_j\in(0,1)$. All $Y_i$ share a continuous, strictly increasing and symmetric CDF $H$, and each pair $(Y_i,Y_j)$ is exchangeable.
+
+\emph{Reduction to joint magnitudes.} Let $q=H^{-1}(u)>0$. Symmetry of $H$ gives $h(H(y))=2H(|y|)-1$, and central symmetry of $(Y_i,Y_j)$ makes the two conditional expectations in~\eqref{eq:psi} equal. Hence
+\begin{equation}\label{eq:magnitude}
+\Psi_{ij}(u;Y)=E\bigl[2H(|Y_j|)-1\bigm||Y_i|>q\bigr].
+\end{equation}
+For $t\in(0,1)$, let $y_t=H^{-1}((1+t)/2)>0$, so that $2H(|Y_j|)-1>t$ exactly when $|Y_j|>y_t$. Since $\Pr(|Y_i|>q)=2(1-u)$, the layer-cake representation gives
+\begin{equation}\label{eq:layer-cake}
+\Psi_{ij}(u;Y)=\frac{1}{2(1-u)}\int_0^1\Pr(|Y_i|>q,\,|Y_j|>y_t)\,dt.
+\end{equation}
+The quantities $u$, $q$ and $y_t$ do not depend on $\rho$. It therefore suffices to show that the joint probability in~\eqref{eq:layer-cake} is strictly increasing in $\rho$.
+
+\emph{Monotonicity in the correlation.} Conditional on $W=w$, this probability equals $\Pr(|Z_i|>x,|Z_j|>y)$ with $x=q/w>0$ and $y=y_t/w>0$. Let $\phi_2(\cdot,\cdot;\rho)$ be the standard bivariate Gaussian density with correlation $\rho$. Differentiation gives
+\begin{equation}\label{eq:rho-derivative}
+\frac{\partial}{\partial\rho}\Pr(|Z_i|>x,|Z_j|>y)=2\{\phi_2(x,y;\rho)-\phi_2(x,-y;\rho)\}>0,
+\end{equation}
+where the sign follows from the density ratio
+\begin{equation}\label{eq:density-ratio}
+\frac{\phi_2(x,y;\rho)}{\phi_2(x,-y;\rho)}=\exp\Bigl(\frac{2\rho xy}{1-\rho^2}\Bigr)>1
+\qquad(x,y,\rho>0).
+\end{equation}
+The conditional probability is thus strictly increasing in $\rho$ for every $w$ and $t$. Averaging over $W$ and integrating over $t$ preserve the strict inequality, so $\Psi_{ij}(u;Y)=g_u(a_ia_j)$ for a strictly increasing function $g_u$ on $(0,1)$. Exchangeability gives $\Psi_{ij}(u;Y)=\Psi_{ji}(u;Y)$.
+
+\emph{Consequence for the ordering.} When the loadings are strictly ordered, \eqref{eq:product} holds with $g=g_u$, and Proposition~\ref{prop:order} gives the loading-sorted prefix. The shared-scale Student-t construction differs from an independent-additive-noise SCM, and the fixed-threshold selection margin~\eqref{eq:margin} need not remain bounded away from zero as $u\uparrow1$.
+
+%% ======================================================================
+%% CÁC TUYÊN BỐ
+%% ======================================================================
+%% Nội dung lấy từ các lệnh \credit ở trang tiêu đề.
+\printcredits
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing
+financial interests or personal relationships that could
+have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research received no specific grant from funding
+agencies in the public, commercial, or not-for-profit
+sectors.
+
+%% CẦN SỬA: thay OWNER/REPOSITORY bằng link thật trước khi nộp.
+\section*{Data and code availability}
+The implementation code and supporting computational
+materials will be made available at
+\url{https://github.com/OWNER/REPOSITORY}.
+The repository includes simulation scripts, estimator
+definitions, experimental configurations, and supporting
+result tables. Access to the original market price data
+is subject to the data provider's terms of use.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript
+preparation process}
+During the preparation of this work, the authors used
+ChatGPT (OpenAI) to assist with language editing,
+manuscript organization, mathematical derivations,
+and computational code implementation and debugging.
+After using this tool, the authors reviewed and edited
+the content as needed and take full responsibility
+for the published work.
+
+%% Nếu có lời cảm ơn, đặt ngay trước tài liệu tham khảo:
+%\section*{Acknowledgements}
+
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references}
+
+\end{document}

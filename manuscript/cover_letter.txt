@@ -1,0 +1,8 @@
+Dear Editor,
+
+Please consider our manuscript, "Finite-Size Effects of Factor Removal on Extremal Dependence in Financial Networks", for publication in Physica A: Statistical Mechanics and its Applications.
+
+We examine how removing a collective mode redistributes extreme idiosyncratic fluctuations across the residual coordinates of a financial system. We extend a known expression for the two-sided causal tail coefficient to factor-residual maps and derive a joint dimension-threshold limit that identifies the crossover between independence and saturation. Rare-event simulations quantify the finite-size effect, and Vietnamese stock panels illustrate the distinction between collective exposure, residual sector organization and directional ordering. The work connects the statistical mechanics of collective fluctuations with the interpretation of financial dependence networks.
+
+Sincerely,
+[Corresponding author]

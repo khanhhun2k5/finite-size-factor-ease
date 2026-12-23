@@ -1,0 +1,293 @@
+%% Tài liệu bổ sung, nộp thành file riêng.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{stix}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\graphicspath{{figures/}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\begin{document}
+\section*{Supplementary material}
+\noindent\textbf{Finite-Size Effects of Factor Removal on Extremal Dependence in Financial Networks}
+
+The figures supplement the main paper's population projection, finite-threshold loading, delayed-factor null, small-dimensional inference calibration and past-only factor comparisons. The newly run crossover simulations are in the main paper; the accompanying script and CSV distinguish the new numerical evidence from the archived market analysis. The archived calibration is restricted to the reported model dimensions and is not an exact family-wise guarantee for the 60-stock panel.
+\section{Factor comparisons restricted to past observations}
+\subsection*{Methods}
+Six chronological folds begin after 750 observations. Each training
+window contains at most 1,000 dates, and each evaluation block at most
+252 dates, leaving 1,353 evaluation dates. GARCH parameters and factor
+models are estimated before each evaluation block; subsequent volatility
+states are computed by a one-sided recursion. PCA, linear AE and
+nonlinear AE are compared at factor counts one and two, along with the
+LOO peer mean and target-hidden PCA and AE.
+\[f=W_E^T z+b_E\]
+\[\widehat z=W_D f+V\operatorname{ReLU}(Af+c)+b_D\]
+
+The nonlinear AE has a linear encoder and a decoder combining linear
+loadings with an eight-unit ReLU correction. It contains the linear
+model when the correction vanishes. This architecture is used as a
+factor-removal comparison, in the context of autoencoder asset-pricing
+models discussed by \citet{Gu2021}, rather than as an independently
+identified causal mechanism. Training uses Adam, learning rate 0.005,
+batch size 256, L1 penalty 0.0001, at most 250 epochs, early-stopping
+patience 25 and three seeds. The final 15 percent of the training window
+forms validation; normalization uses training data only.
+
+The target-hidden AE masks 20 percent of coordinates during training and
+reconstructs only masked targets in the training loss. At evaluation,
+the target coordinate is always hidden. Target-hidden PCA also estimates
+the current factor score from the peer coordinates. Target exclusion is
+a diagnostic: peer innovations can still enter the residual
+transformation, as the LOO counterexample demonstrates. Performance is
+summarized by reconstruction \(R^2\) and the mean absolute deviation
+from one half of the two market-to-residual tail coefficients. These
+quantify different targets; neither is causal accuracy.
+\subsection*{Results}
+\begin{table}[!htbp]\centering
+  \caption{Factor removal on subsequent dates}
+  \label{tab:factor-removal}
+  \begin{tabular}{lcc}
+    \toprule
+    Method & \(R^2\) & Market tail deviation \\
+    \midrule
+    LOO peer mean & 0.3389 & 0.1144 \\
+    PCA K1 & 0.3603 & 0.1133 \\
+    Linear AE K1 & 0.3582 & 0.1132 \\
+    Nonlinear AE K1 & 0.3585 & 0.1033 \\
+    PCA K2 & 0.4007 & 0.1027 \\
+    Linear AE K2 & 0.3974 & 0.1057 \\
+    Nonlinear AE K2 & 0.3978 & 0.0981 \\
+    PCA target hidden & 0.3396 & 0.1133 \\
+    AE target hidden & 0.3165 & 0.1505 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.9\linewidth}{\footnotesize 60 stocks; 1,353 evaluation dates; six folds; tail k=12. These metrics
+measure reconstruction and remaining market response, not causal
+accuracy.}
+\end{table}
+
+Nonlinear AE with one factor reduces market-tail deviation from 0.1133
+for PCA to 0.1033, while reconstruction \(R^2\) is essentially
+unchanged. Adding a second factor also helps PCA; comparisons across
+different factor counts would confound nonlinear flexibility with
+dimensionality. In 499 paired date-block resamples with fitted models
+fixed, the one-factor tail-improvement distribution has mean 0.00757 and
+2.5 to 97.5 percent quantiles 0.000365 to 0.01437. The two-factor
+quantiles include zero. These exploratory intervals do not include
+uncertainty from retraining the models and are not corrected across all
+AE configurations.
+
+The target-hidden AE has market-tail deviation 0.1505, compared with
+0.1133 for target-hidden PCA, and lower reconstruction \(R^2\). Figure
+\ref{fig:2} shows that the advantage of the ordinary nonlinear AE does
+not persist in this control. The experiment does not isolate the cause
+of the difference or prove that AE removes true transmission. It
+provides a reason to retain PCA and LOO as empirical baselines and
+nonlinear AE as a sensitivity comparison, while acknowledging that the
+baselines themselves do not inherit an automatic consistency guarantee.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_3}
+\caption{Factor removal with training restricted to past observations. Nine factor-removal configurations on 60 stocks, with six chronological folds and 1,353 evaluation dates. Lower market-tail deviation indicates less residual response to extreme market innovations; reconstruction R squared measures a different target. PCA and AE are compared at the same factor count K. Target-hidden models reconstruct each asset using only its peers at that date. GARCH and factor parameters are learned before each evaluation block.}
+\label{fig:2}
+\end{figure}
+\section{Delayed market response and tail-Granger diagnostics}
+\subsection*{Methods}
+The tail-Granger diagnostic adapts the project statistic to examine
+source losses followed by the maximum target loss-rank score over
+horizons one, three and five. Target rank scores below one half are set
+to zero. Eligible dates have the target current loss rank at most 0.8
+and market loss rank at most 0.9. The source top-k mean future score is
+compared with the mean over all eligible dates. The diagnostic is
+related to the motivation of \citet{Bodik2026}, but is explicitly a
+simplified adaptation rather than a complete replica of their estimator
+and inference.
+
+A fitted no-crosslag model permits market innovations at lags zero to
+two, individual AR(1) dynamics and contemporaneously correlated
+innovation vectors, while excluding cross-asset lag coefficients.
+Innovation rows are resampled jointly and the observed market path is
+retained. The main comparison uses 1,999 replicates over 3,540 directed
+pairs and nine treatment-horizon configurations. A global count test
+compares the number of pairs above their pointwise null 99 percent
+quantiles with its fitted-null distribution; Holm corrects the nine
+global tests.
+
+A further mean-adjustment model adds own returns at lags one and two,
+lagged turnover, lagged zero-return indicators, the lagged 20-day zero
+fraction and lagged 20-day Amihud proxy. Candidate events are checked
+against the VN-Index session calendar. Strict-calendar and post-2021
+effects are sensitivity calculations with no newly resampled p values.
+They do not directly synchronize intraday transactions. Mean adjustments
+and daily proxies do not remove every possible common volatility or
+liquidity mechanism.
+\subsection*{Results}
+\begin{table}[!htbp]\centering
+  \caption{Tail Granger diagnostics under the fitted delayed-factor null}
+  \label{tab:granger}
+  \begin{tabular}{lcccc}
+    \toprule
+    Residual treatment & Horizon & BH10 count & MaxT5 count & Global count Holm p \\
+    \midrule
+    Raw innovations & 1 & 0 & 0 & 0.0090 \\
+    Raw innovations & 3 & 0 & 0 & 0.8880 \\
+    Raw innovations & 5 & 0 & 0 & 0.8880 \\
+    LOO & 1 & 0 & 0 & 0.3870 \\
+    LOO & 3 & 0 & 0 & 0.8880 \\
+    LOO & 5 & 0 & 0 & 0.3710 \\
+    Market lags 0 to 2 & 1 & 0 & 1 & 0.5280 \\
+    Market lags 0 to 2 & 3 & 0 & 0 & 0.4975 \\
+    Market lags 0 to 2 & 5 & 0 & 0 & 0.1000 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.9\linewidth}{\footnotesize 60 stocks; 3,540 directed pairs; n=2,101; k=14; 1,999 fitted-null
+replicates. Horizon is measured in common-panel rows. Daily
+synchronization is separately audited. The statistic is the project
+adaptation rather than a complete Bodik-Pasche implementation.}
+\end{table}
+
+Only raw horizon one passes the global count analysis after Holm
+adjustment across nine configurations, with adjusted p=0.009. No LOO or
+market-lag-adjusted global comparison passes 5 percent after adjustment,
+and no configuration has a BH 10 percent pair rejection. The
+market-lag-adjusted horizon-one comparison has one nominal max-T pair.
+These results differ from interpreting every pointwise extreme score as
+a separate causal direction.
+
+After the additional liquidity mean controls, only DGC-HAG passes
+nominal full-family max-T, at p=0.0275, while its BH q value is 0.354.
+Its effect is 0.4338 in the full calculation, 0.4183 under
+strict-calendar eligibility and 0.0600 after restricting dates to 2021
+onwards. Of the fourteen source-tail events, none crosses a gap in
+future market sessions and one has an invalid past two-session window.
+The latter two effects have no new significance test; the residual mean
+adjustment is still fitted on the full sample. Historical DGC
+observations before its HOSE transfer and the sensitivity to period
+weaken an exchange-specific transmission interpretation.
+
+Small-dimension fitted-null calibration uses 200 replicates, six stocks,
+1,000 dates and 199 resamples per replicate. Family false-positive rates
+at horizons one, three and five are 4.5, 8.5 and 6.5 percent. The Wilson
+interval for horizon three is 5.37 to 13.19 percent, above the nominal 5
+percent level. Known-edge detection rates for coefficient 0.5 are 97, 65
+and 42.5 percent. Horizon one is therefore emphasized; longer horizons
+remain sensitivity diagnostics rather than validated causal tests.
+\section{Retrospective temporal prediction}
+\subsection*{Methods}
+For each fold, the ten largest training tail-Granger scores determine
+candidate directions. A logistic baseline uses own losses, the market
+innovation, own absolute losses and target turnover; an augmented model
+adds the source-tail indicator. The target is the next-date 5 percent
+residual-loss event using thresholds estimated from training. Score
+improvements are paired and averaged by date, then resampled in blocks
+of 20 with 4,999 replicates. Training computations are past-only, but
+evaluation dates were already viewed during project development, so this
+is retrospective temporal validation.
+\subsection*{Results}
+\begin{table}[!htbp]\centering
+  \caption{Retrospective temporal prediction from selected source tails}
+  \label{tab:prediction}
+  \begin{tabular}{lccc}
+    \toprule
+    Score & Mean improvement & 95 percent lower & 95 percent upper \\
+    \midrule
+    Brier & -8.75032e-05 & -0.000242086 & 7.22123e-05 \\
+    Log loss & -0.000446288 & -0.00146846 & 0.00061309 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  \parbox{0.9\linewidth}{\footnotesize Date-averaged paired score differences; improvement above zero favors
+adding the source-tail indicator. Blocks of 20 dates; 4,999 replicates;
+1,347 dates. Holdout dates were previously viewed in project
+development.}
+\end{table}
+
+Adding the source-tail indicator provides no reliable improvement in
+either Brier score or log loss after the baseline controls. Both paired
+improvement intervals include zero, and their means are slightly
+negative. The result is a predictive check for this selected
+retrospective setup, not an equivalence test or proof that source
+information never matters. It supplies no positive confirmation of
+directional transmission in the tested prediction task.
+\section{Financial association benchmarks and ties}
+\subsection*{Methods}
+Financial comparisons use a common return sample of 60 assets and 2,101
+dates, before and after market-lag adjustment. Pairwise Delta CoVaR
+evaluates the conditional 5 percent quantile at a source's 5 percent
+quantile relative to its median, following a stock-pair adaptation of
+\citet{Adrian2016}. Diebold-Yilmaz connectedness uses ridge VAR(1),
+ridge coefficient 0.1, and normalized generalized FEVD at horizons 5, 10
+and 20, in the framework of \citet{Diebold2012}. TENET follows the
+published linear L1 quantile-network variant associated with
+\citet{Hardle2016}; a shared penalty is selected on later validation
+within the estimation period. The nonlinear single-index estimator and
+balance-sheet covariates are not reproduced.
+
+A Pasche-style hybrid conditional coefficient combines an empirical body
+with GPD tails above the 90 percent threshold, covariate-dependent
+positive linear scales and stock-tail shape parameters. The market and
+its two lags are covariates. It is a supplementary comparison without an
+edge-significance or estimator-superiority claim. Finance-network
+weights have different units, and outgoing strength is not EASE
+position. The benchmark tail matrix uses returns rather than the
+standardized innovations used in the principal EASE experiments.
+\subsection*{Results}
+The outgoing-strength correlation with market loading is 0.9276 for raw
+pairwise Delta CoVaR and 0.6502 after market adjustment. The
+corresponding values for linear TENET are 0.3019 and 0.0173. Horizon-10
+DY total connectedness decreases from 87.96 to 45.54 percent, computed
+as one hundred times the sum of normalized off-diagonal weights divided
+by dimension. Horizon results are very similar in this sample,
+reflecting the importance of contemporaneous covariance. Figure
+\ref{fig:7} compares exposure sensitivity and sector concentration
+without pooling incompatible weight magnitudes or treating risk networks
+as causal DAGs.
+
+The conditional hybrid-GPD comparison has 120 converged stock-tail fits,
+no constant-scale fallback and no missing matrix entry. Its mean
+coefficient is 0.6044. This does not by itself identify an edge or
+establish improvement over the alternative residualizations. In the atom
+sensitivity, 500 randomized-PIT seeds produce mean order agreements of
+0.9971 for returns, 0.99985 for GARCH innovations and 0.99953 for
+factor-adjusted innovations. Rank-tie handling changes the ordering
+little in this dataset, while deleting zero-return days separately for
+each pair changes the selected sample and is retained only as
+sensitivity.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{Figure_8}
+\caption{Comparison with financial risk association networks. Common sample of 60 stocks and 2,101 dates. Pairwise Delta CoVaR uses the 5 percent conditional quantile; Diebold-Yilmaz connectedness uses ridge VAR(1) generalized FEVD at horizon 10; TENET uses the published linear L1 quantile-network variant. The tail coefficient network here uses returns rather than the GARCH innovations in the main EASE experiments. Outgoing strength is not EASE position. Weight magnitudes across methods have different units and are not pooled.}
+\label{fig:7}
+\end{figure}
+\section{Single-asset network sensitivity}
+The main analysis retains all 60 securities and their observed extreme movements. To assess whether the sector concentration is driven by edges involving a single security, we remove the 59 edges incident to PNJ from each archived LOO residual pair-strength matrix and rerank the remaining 1,711 unordered pairs. The choice of PNJ reflects its large observed price movement, treated here as a firm-specific shock rather than a data error.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Period & Top 50 (full) & \shortstack{Top 50\\(without PNJ)} & \shortstack{Top 12\\(without PNJ)}\\
+\midrule
+Full & 34 & 34 & 12\\
+2018--2023 & 25 & 25 & 12\\
+2024--2026 & 40 & 40 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries count within-sector pairs. The concentration is unchanged. This diagnostic operates on the archived edge weights, without refitting the market factor or the marginal volatility models; no additional permutation significance is assigned to it.
+\clearpage
+\section{Additional figures}
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{Figure_S1}\caption{Finite-sample projection and tail-coefficient sensitivity.}\end{figure}\clearpage
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{Figure_S2}\caption{Destination-loading mechanism and finite-threshold response.}\end{figure}\clearpage
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{Figure_S3}\caption{Tail-Granger diagnostics under the fitted delayed-factor null.}\end{figure}\clearpage
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{Figure_S4}\caption{Small-dimensional calibration of tail inference.}\end{figure}\clearpage
+\begin{figure}[!htbp]\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{Figure_S5}\caption{Paired date-block intervals for factor-removal comparisons.}\end{figure}\clearpage
+\bibliographystyle{elsarticle-num-names}
+\bibliography{references}
+\end{document}

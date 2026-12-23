@@ -1,0 +1,21 @@
+{
+  "max_gap_large_p": 0.011803165182113884,
+  "pass_gap": true,
+  "decreasing_within_error": {
+    "loo_2.5": true,
+    "loo_3.0": true,
+    "loo_4.0": true,
+    "loo_5.0": true,
+    "pca_2.5": true,
+    "pca_3.0": true,
+    "pca_4.0": true,
+    "pca_5.0": false
+  },
+  "max_se": 0.003162589837698939,
+  "min_effective": 58.060666693662874,
+  "tail_ratio_range": [
+    0.9264104987008064,
+    1.1804149193861617
+  ],
+  "seconds": 634.2134286
+}

@@ -1,0 +1,138 @@
+{
+  "sha256": {
+    "extended_ohlcv_long.csv": "aab4ee3812ac589552c1e36d1658cba20f145a8b7558ff11f82fb54136c06dce",
+    "hose_close_wide.csv": "3b3abc2738aa402be19fe48e108e4c9ae944eb437f709203ffc65dabdf8e91c4",
+    "hose_ohlcv_long.csv": "1be4236e18b0cb870509481dd8132d1784b39a3d5c8bf72fea649a2eca90190e",
+    "vnindex_ohlcv.csv": "fb440ef2156eba3d0521a4c7b2d6cfaf3ece2df991ad4510b34282a90555906a"
+  },
+  "freeze_date": "2026-11-25",
+  "main_shape": [
+    2103,
+    60
+  ],
+  "main_dates": [
+    "2018-06-05",
+    "2026-11-25"
+  ],
+  "main_dates_dropped_incomplete": 17,
+  "main_garch_converged": 60,
+  "wide_shape": [
+    1201,
+    100
+  ],
+  "wide_dates": [
+    "2022-01-04",
+    "2026-11-25"
+  ],
+  "wide_garch_converged": 100,
+  "wide_added_symbols": [
+    "VND",
+    "SHB",
+    "VCG",
+    "KDC",
+    "VIX",
+    "LPB",
+    "HHV",
+    "LCG",
+    "ACB",
+    "DBC",
+    "GVR",
+    "SCR",
+    "AAA",
+    "VIB",
+    "BAF",
+    "SBT",
+    "SZC",
+    "SSB",
+    "HNG",
+    "MSB",
+    "IJC",
+    "ORS",
+    "BSI",
+    "GEG",
+    "NT2",
+    "HVN",
+    "PHR",
+    "AGR",
+    "HT1",
+    "OCB",
+    "DXS",
+    "PTB",
+    "CSV",
+    "SKG",
+    "BWE",
+    "AGG",
+    "NTL",
+    "BMP",
+    "DPR",
+    "BFC"
+  ],
+  "candidates_rejected": 23,
+  "candidates_rejected_short_history": 8,
+  "candidates_rejected_other": [
+    {
+      "symbol": "ACB",
+      "reason": "8 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "BSI",
+      "reason": "13 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "DBC",
+      "reason": "11 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "GVR",
+      "reason": "14 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "HHV",
+      "reason": "100 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "HNG",
+      "reason": "13 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "HVN",
+      "reason": "3 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "LPB",
+      "reason": "13 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "ORS",
+      "reason": "80 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "SHB",
+      "reason": "42 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "TDM",
+      "reason": "9 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "VCG",
+      "reason": "13 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "VIB",
+      "reason": "4 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "VIX",
+      "reason": "34 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    },
+    {
+      "symbol": "VND",
+      "reason": "11 phiên |r| > 7.5% (lịch sử ngoài HOSE?)"
+    }
+  ],
+  "near_limit_share": 0.04118719289903313,
+  "near_limit_days_share": 0.5592011412268189,
+  "delisted_history_available": false,
+  "daily_exchange_history_available": false
+}

@@ -1,0 +1,38 @@
+{
+  "verdict": {
+    "pca": {
+      "positive_small_p": true,
+      "positive_small_p_basic": true,
+      "decreasing": true,
+      "simulation_inside": 1,
+      "simulation_inside_basic": 1,
+      "quantitative_match": false
+    },
+    "loo": {
+      "positive_small_p": true,
+      "positive_small_p_basic": true,
+      "decreasing": true,
+      "simulation_inside": 3,
+      "simulation_inside_basic": 3,
+      "quantitative_match": false
+    }
+  },
+  "calibration": {
+    "df": 4.471463556228105,
+    "scale": 0.753922626848672,
+    "factor_df": 3.743835993284557,
+    "level": 0.9933428435568236,
+    "quantile": 3.8902000477891936,
+    "fitted_quantile": 3.967718105180059,
+    "quantile_low": 3.6757744148434726,
+    "quantile_high": 4.032332333699429
+  },
+  "step_decrease_probability": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "extremes_near_limit_share": 0.5327380952380952,
+  "seconds": 13880.4177781
+}

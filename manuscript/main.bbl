@@ -1,0 +1,215 @@
+\begin{thebibliography}{24}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Forbes and Rigobon(2002)}]{Forbes2002}
+\bibinfo{author}{K.~J. Forbes}, \bibinfo{author}{R.~Rigobon},
+\newblock \bibinfo{title}{No contagion, only interdependence: Measuring stock
+  market comovements},
+\newblock \bibinfo{journal}{J. Finance} \bibinfo{volume}{57}
+  (\bibinfo{year}{2002}) \bibinfo{pages}{2223--2261}.
+  \DOIprefix\doi{10.1111/0022-1082.00494}.
+%Type = Article
+\bibitem[{Gnecco et~al.(2021)Gnecco, Meinshausen, Peters, and
+  Engelke}]{Gnecco2021}
+\bibinfo{author}{N.~Gnecco}, \bibinfo{author}{N.~Meinshausen},
+  \bibinfo{author}{J.~Peters}, \bibinfo{author}{S.~Engelke},
+\newblock \bibinfo{title}{Causal discovery in heavy-tailed models},
+\newblock \bibinfo{journal}{Ann. Stat.} \bibinfo{volume}{49}
+  (\bibinfo{year}{2021}) \bibinfo{pages}{1755--1778}.
+  \DOIprefix\doi{10.1214/20-AOS2021}.
+%Type = Article
+\bibitem[{Pasche et~al.(2023)Pasche, Chavez-Demoulin, and Davison}]{Pasche2023}
+\bibinfo{author}{O.~C. Pasche}, \bibinfo{author}{V.~Chavez-Demoulin},
+  \bibinfo{author}{A.~C. Davison},
+\newblock \bibinfo{title}{Causal modelling of heavy-tailed variables and
+  confounders with application to river flow},
+\newblock \bibinfo{journal}{Extremes} \bibinfo{volume}{26}
+  (\bibinfo{year}{2023}) \bibinfo{pages}{573--594}.
+  \DOIprefix\doi{10.1007/s10687-022-00456-4}.
+%Type = Article
+\bibitem[{Cooley and Thibaud(2019)}]{Cooley2019}
+\bibinfo{author}{D.~Cooley}, \bibinfo{author}{E.~Thibaud},
+\newblock \bibinfo{title}{Decompositions of dependence for high-dimensional
+  extremes},
+\newblock \bibinfo{journal}{Biometrika} \bibinfo{volume}{106}
+  (\bibinfo{year}{2019}) \bibinfo{pages}{587--604}.
+  \DOIprefix\doi{10.1093/biomet/asz028}.
+%Type = Article
+\bibitem[{Laloux et~al.(1999)Laloux, Cizeau, Bouchaud, and
+  Potters}]{Laloux1999}
+\bibinfo{author}{L.~Laloux}, \bibinfo{author}{P.~Cizeau},
+  \bibinfo{author}{J.-P. Bouchaud}, \bibinfo{author}{M.~Potters},
+\newblock \bibinfo{title}{Noise dressing of financial correlation matrices},
+\newblock \bibinfo{journal}{Phys. Rev. Lett.} \bibinfo{volume}{83}
+  (\bibinfo{year}{1999}) \bibinfo{pages}{1467--1470}.
+  \DOIprefix\doi{10.1103/PhysRevLett.83.1467}.
+%Type = Article
+\bibitem[{Plerou et~al.(2000)Plerou, Gopikrishnan, Rosenow, Amaral, and
+  Stanley}]{Plerou2000}
+\bibinfo{author}{V.~Plerou}, \bibinfo{author}{P.~Gopikrishnan},
+  \bibinfo{author}{B.~Rosenow}, \bibinfo{author}{L.~A.~N. Amaral},
+  \bibinfo{author}{H.~E. Stanley},
+\newblock \bibinfo{title}{A random matrix theory approach to financial
+  cross-correlations},
+\newblock \bibinfo{journal}{Physica A} \bibinfo{volume}{287}
+  (\bibinfo{year}{2000}) \bibinfo{pages}{374--382}.
+  \DOIprefix\doi{10.1016/S0378-4371(00)00376-9}.
+%Type = Article
+\bibitem[{Plerou et~al.(2002)Plerou, Gopikrishnan, Rosenow, Amaral, Guhr, and
+  Stanley}]{Plerou2002}
+\bibinfo{author}{V.~Plerou}, \bibinfo{author}{P.~Gopikrishnan},
+  \bibinfo{author}{B.~Rosenow}, \bibinfo{author}{L.~A.~N. Amaral},
+  \bibinfo{author}{T.~Guhr}, \bibinfo{author}{H.~E. Stanley},
+\newblock \bibinfo{title}{Random matrix approach to cross correlations in
+  financial data},
+\newblock \bibinfo{journal}{Phys. Rev. E} \bibinfo{volume}{65}
+  (\bibinfo{year}{2002}) \bibinfo{pages}{066126}.
+  \DOIprefix\doi{10.1103/PhysRevE.65.066126}.
+%Type = Article
+\bibitem[{Rosenow et~al.(2003)Rosenow, Gopikrishnan, Plerou, and
+  Stanley}]{Rosenow2003}
+\bibinfo{author}{B.~Rosenow}, \bibinfo{author}{P.~Gopikrishnan},
+  \bibinfo{author}{V.~Plerou}, \bibinfo{author}{H.~E. Stanley},
+\newblock \bibinfo{title}{Dynamics of cross-correlations in the stock market},
+\newblock \bibinfo{journal}{Physica A} \bibinfo{volume}{324}
+  (\bibinfo{year}{2003}) \bibinfo{pages}{241--246}.
+  \DOIprefix\doi{10.1016/S0378-4371(03)00005-0}.
+%Type = Article
+\bibitem[{Mantegna(1999)}]{Mantegna1999}
+\bibinfo{author}{R.~N. Mantegna},
+\newblock \bibinfo{title}{Hierarchical structure in financial markets},
+\newblock \bibinfo{journal}{Eur. Phys. J. B} \bibinfo{volume}{11}
+  (\bibinfo{year}{1999}) \bibinfo{pages}{193--197}.
+  \DOIprefix\doi{10.1007/s100510050929}.
+%Type = Article
+\bibitem[{Tumminello et~al.(2010)Tumminello, Lillo, and
+  Mantegna}]{Tumminello2010}
+\bibinfo{author}{M.~Tumminello}, \bibinfo{author}{F.~Lillo},
+  \bibinfo{author}{R.~N. Mantegna},
+\newblock \bibinfo{title}{Correlation, hierarchies, and networks in financial
+  markets},
+\newblock \bibinfo{journal}{J. Econ. Behav. Organ.} \bibinfo{volume}{75}
+  (\bibinfo{year}{2010}) \bibinfo{pages}{40--58}.
+%Type = Article
+\bibitem[{Cont(2001)}]{Cont2001}
+\bibinfo{author}{R.~Cont},
+\newblock \bibinfo{title}{Empirical properties of asset returns: stylized facts
+  and statistical issues},
+\newblock \bibinfo{journal}{Quant. Finance} \bibinfo{volume}{1}
+  (\bibinfo{year}{2001}) \bibinfo{pages}{223--236}.
+  \DOIprefix\doi{10.1080/713665670}.
+%Type = Article
+\bibitem[{Gopikrishnan et~al.(1999)Gopikrishnan, Plerou, Amaral, Meyer, and
+  Stanley}]{Gopikrishnan1999}
+\bibinfo{author}{P.~Gopikrishnan}, \bibinfo{author}{V.~Plerou},
+  \bibinfo{author}{L.~A.~N. Amaral}, \bibinfo{author}{M.~Meyer},
+  \bibinfo{author}{H.~E. Stanley},
+\newblock \bibinfo{title}{Scaling of the distribution of fluctuations of
+  financial market indices},
+\newblock \bibinfo{journal}{Phys. Rev. E} \bibinfo{volume}{60}
+  (\bibinfo{year}{1999}) \bibinfo{pages}{5305--5316}.
+  \DOIprefix\doi{10.1103/PhysRevE.60.5305}.
+%Type = Misc
+\bibitem[{Malevergne and Sornette(2002)}]{Malevergne2002}
+\bibinfo{author}{Y.~Malevergne}, \bibinfo{author}{D.~Sornette},
+  \bibinfo{title}{Tail dependence of factor models}, \bibinfo{year}{2002}.
+  \URLprefix \url{https://arxiv.org/abs/cond-mat/0202356}.
+  \href{http://arxiv.org/abs/cond-mat/0202356}{{\tt arXiv:cond-mat/0202356}}.
+%Type = Article
+\bibitem[{Longin and Solnik(2001)}]{Longin2001}
+\bibinfo{author}{F.~Longin}, \bibinfo{author}{B.~Solnik},
+\newblock \bibinfo{title}{Extreme correlation of international equity markets},
+\newblock \bibinfo{journal}{J. Finance} \bibinfo{volume}{56}
+  (\bibinfo{year}{2001}) \bibinfo{pages}{649--676}.
+  \DOIprefix\doi{10.1111/0022-1082.00340}.
+%Type = Article
+\bibitem[{Poon et~al.(2004)Poon, Rockinger, and Tawn}]{Poon2004}
+\bibinfo{author}{S.-H. Poon}, \bibinfo{author}{M.~Rockinger},
+  \bibinfo{author}{J.~Tawn},
+\newblock \bibinfo{title}{Extreme value dependence in financial markets:
+  Diagnostics, models, and financial implications},
+\newblock \bibinfo{journal}{Rev. Financ. Stud.} \bibinfo{volume}{17}
+  (\bibinfo{year}{2004}) \bibinfo{pages}{581--610}.
+  \DOIprefix\doi{10.1093/rfs/hhg058}.
+%Type = Article
+\bibitem[{Engelke and Ivanovs(2021)}]{Engelke2021}
+\bibinfo{author}{S.~Engelke}, \bibinfo{author}{J.~Ivanovs},
+\newblock \bibinfo{title}{Sparse structures for multivariate extremes},
+\newblock \bibinfo{journal}{Annu. Rev. Stat. Appl.} \bibinfo{volume}{8}
+  (\bibinfo{year}{2021}) \bibinfo{pages}{241--270}.
+  \DOIprefix\doi{10.1146/annurev-statistics-040620-041554}.
+%Type = Article
+\bibitem[{Billio et~al.(2012)Billio, Getmansky, Lo, and Pelizzon}]{Billio2012}
+\bibinfo{author}{M.~Billio}, \bibinfo{author}{M.~Getmansky},
+  \bibinfo{author}{A.~W. Lo}, \bibinfo{author}{L.~Pelizzon},
+\newblock \bibinfo{title}{Econometric measures of connectedness and systemic
+  risk in the finance and insurance sectors},
+\newblock \bibinfo{journal}{J. Financ. Econ.} \bibinfo{volume}{104}
+  (\bibinfo{year}{2012}) \bibinfo{pages}{535--559}.
+  \DOIprefix\doi{10.1016/j.jfineco.2011.12.010}.
+%Type = Article
+\bibitem[{Diebold and Yilmaz(2014)}]{Diebold2014}
+\bibinfo{author}{F.~X. Diebold}, \bibinfo{author}{K.~Yilmaz},
+\newblock \bibinfo{title}{On the network topology of variance decompositions:
+  Measuring the connectedness of financial firms},
+\newblock \bibinfo{journal}{J. Econom.} \bibinfo{volume}{182}
+  (\bibinfo{year}{2014}) \bibinfo{pages}{119--134}.
+  \DOIprefix\doi{10.1016/j.jeconom.2014.04.012}.
+%Type = Book
+\bibitem[{Resnick(2007)}]{Resnick2007}
+\bibinfo{author}{S.~I. Resnick}, \bibinfo{title}{Heavy-Tail Phenomena:
+  Probabilistic and Statistical Modeling}, \bibinfo{publisher}{Springer},
+  \bibinfo{year}{2007}. \DOIprefix\doi{10.1007/978-0-387-45024-7}.
+%Type = Article
+\bibitem[{Bollerslev(1986)}]{Bollerslev1986}
+\bibinfo{author}{T.~Bollerslev},
+\newblock \bibinfo{title}{Generalized autoregressive conditional
+  heteroskedasticity},
+\newblock \bibinfo{journal}{J. Econom.} \bibinfo{volume}{31}
+  (\bibinfo{year}{1986}) \bibinfo{pages}{307--327}.
+  \DOIprefix\doi{10.1016/0304-4076(86)90063-1}.
+%Type = Article
+\bibitem[{Benjamini and Hochberg(1995)}]{Benjamini1995}
+\bibinfo{author}{Y.~Benjamini}, \bibinfo{author}{Y.~Hochberg},
+\newblock \bibinfo{title}{Controlling the false discovery rate: a practical and
+  powerful approach to multiple testing},
+\newblock \bibinfo{journal}{J. R. Stat. Soc. Ser. B} \bibinfo{volume}{57}
+  (\bibinfo{year}{1995}) \bibinfo{pages}{289--300}.
+  \DOIprefix\doi{10.1111/j.2517-6161.1995.tb02031.x}.
+%Type = Article
+\bibitem[{Holm(1979)}]{Holm1979}
+\bibinfo{author}{S.~Holm},
+\newblock \bibinfo{title}{A simple sequentially rejective multiple test
+  procedure},
+\newblock \bibinfo{journal}{Scand. J. Stat.} \bibinfo{volume}{6}
+  (\bibinfo{year}{1979}) \bibinfo{pages}{65--70}.
+%Type = Article
+\bibitem[{Bennett(1962)}]{Bennett1962}
+\bibinfo{author}{G.~Bennett},
+\newblock \bibinfo{title}{Probability inequalities for the sum of independent
+  random variables},
+\newblock \bibinfo{journal}{J. Am. Stat. Assoc.} \bibinfo{volume}{57}
+  (\bibinfo{year}{1962}) \bibinfo{pages}{33--45}.
+  \DOIprefix\doi{10.1080/01621459.1962.10482149}.
+%Type = Article
+\bibitem[{Denisov et~al.(2008)Denisov, Dieker, and Shneer}]{Denisov2008}
+\bibinfo{author}{D.~Denisov}, \bibinfo{author}{A.~B. Dieker},
+  \bibinfo{author}{V.~Shneer},
+\newblock \bibinfo{title}{Large deviations for random walks under
+  subexponentiality: the big-jump domain},
+\newblock \bibinfo{journal}{Ann. Probab.} \bibinfo{volume}{36}
+  (\bibinfo{year}{2008}) \bibinfo{pages}{1946--1991}.
+  \DOIprefix\doi{10.1214/07-AOP382}.
+
+\end{thebibliography}

@@ -1,0 +1,14 @@
+# Python caches
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# LaTeX build intermediates
+*.abs
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

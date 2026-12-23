@@ -1,0 +1,52 @@
+\begin{thebibliography}{5}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Gu et~al.(2021)Gu, Kelly, and Xiu}]{Gu2021}
+\bibinfo{author}{S.~Gu}, \bibinfo{author}{B.~Kelly}, \bibinfo{author}{D.~Xiu},
+\newblock \bibinfo{title}{Autoencoder asset pricing models},
+\newblock \bibinfo{journal}{J. Econom.} \bibinfo{volume}{222}
+  (\bibinfo{year}{2021}) \bibinfo{pages}{429--450}.
+  \DOIprefix\doi{10.1016/j.jeconom.2020.07.009}.
+%Type = Misc
+\bibitem[{Bodik and Pasche(2026)}]{Bodik2026}
+\bibinfo{author}{J.~Bodik}, \bibinfo{author}{O.~C. Pasche},
+  \bibinfo{title}{Granger causality in extremes}, \bibinfo{year}{2026}.
+  \URLprefix \url{https://arxiv.org/abs/2407.09632}.
+  \href{http://arxiv.org/abs/2407.09632}{{\tt arXiv:2407.09632}},
+  \bibinfo{note}{version 3 dated 6 July 2026}.
+%Type = Article
+\bibitem[{Adrian and Brunnermeier(2016)}]{Adrian2016}
+\bibinfo{author}{T.~Adrian}, \bibinfo{author}{M.~K. Brunnermeier},
+\newblock \bibinfo{title}{{CoVaR}},
+\newblock \bibinfo{journal}{Am. Econ. Rev.} \bibinfo{volume}{106}
+  (\bibinfo{year}{2016}) \bibinfo{pages}{1705--1741}.
+  \DOIprefix\doi{10.1257/aer.20120555}.
+%Type = Article
+\bibitem[{Diebold and Yilmaz(2012)}]{Diebold2012}
+\bibinfo{author}{F.~X. Diebold}, \bibinfo{author}{K.~Yilmaz},
+\newblock \bibinfo{title}{Better to give than to receive: Predictive
+  directional measurement of volatility spillovers},
+\newblock \bibinfo{journal}{Int. J. Forecast.} \bibinfo{volume}{28}
+  (\bibinfo{year}{2012}) \bibinfo{pages}{57--66}.
+  \DOIprefix\doi{10.1016/j.ijforecast.2011.02.006}.
+%Type = Article
+\bibitem[{H{\"a}rdle et~al.(2016)H{\"a}rdle, Wang, and Yu}]{Hardle2016}
+\bibinfo{author}{W.~K. H{\"a}rdle}, \bibinfo{author}{W.~Wang},
+  \bibinfo{author}{L.~Yu},
+\newblock \bibinfo{title}{{TENET}: Tail-event driven {NET}work risk},
+\newblock \bibinfo{journal}{J. Econom.} \bibinfo{volume}{192}
+  (\bibinfo{year}{2016}) \bibinfo{pages}{499--513}.
+  \DOIprefix\doi{10.1016/j.jeconom.2016.02.013}.
+
+\end{thebibliography}
