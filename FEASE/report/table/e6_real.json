@@ -1,0 +1,38 @@
+[
+  {
+    "method": "raw",
+    "draws": 40000,
+    "critical": 4.389910697937012,
+    "median_half_width": 0.3123854994773865,
+    "half_width_range": [
+      0.09925942867994308,
+      0.40800997614860535
+    ],
+    "max_abs_d": 0.26733917532776286,
+    "floor": 2.499937501562461e-05,
+    "pairs_at_floor": 0,
+    "rejected_max": 0,
+    "rejected_holm": 0,
+    "rejected_bh": 0,
+    "smallest_holm": 0.8407289817754556,
+    "smallest_p_max": 0.17952051198720032
+  },
+  {
+    "method": "loo",
+    "draws": 40000,
+    "critical": 4.318137168884277,
+    "median_half_width": 0.33924412727355957,
+    "half_width_range": [
+      0.2575557827949524,
+      0.4276522696018219
+    ],
+    "max_abs_d": 0.2726377284151893,
+    "floor": 2.499937501562461e-05,
+    "pairs_at_floor": 0,
+    "rejected_max": 0,
+    "rejected_holm": 0,
+    "rejected_bh": 0,
+    "smallest_holm": 0.35399115022124444,
+    "smallest_p_max": 0.07224819379515512
+  }
+]

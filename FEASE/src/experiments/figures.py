@@ -91,53 +91,62 @@ def heterogeneous():
     finish(fig, "figure_2_heterogeneous", (0, 0, 1, 0.965))
 
 
+TAILS = ((0.01, "1%"), (0.001, "0.1%"), (0.0001, "0.01%"))
+
+
 def direction_axis(ax, data, value):
     for method in ("raw", "oracle", "pca_external", "loo_internal", "pca_internal"):
-        rows = data[data.method == method].sort_values("ratio")
-        ax.errorbar(rows.ratio, rows[value], yerr=1.96 * rows[f"{value}_se"], color=COLORS[method],
+        rows = data[data.method == method].sort_values("p")
+        ax.errorbar(rows.p, rows[value], yerr=1.96 * rows[f"{value}_se"], color=COLORS[method],
                     marker=MARKERS[method], label=LABELS[method])
 
 
 def direction():
-    data = table("e3_direction").query("df == 3 and effect == 0.6")
-    fig, axes = plt.subplots(2, 2, figsize=(WIDTH, 5.4), sharex=True, sharey="row")
-    for column, (structure, title) in enumerate((("edge", "Single edge"), ("dag", "Sparse random DAG"))):
-        block = data[data.structure == structure]
+    data = table("e3_direction").query("df == 3 and effect == 0.6 and structure == 'dag'")
+    fig, axes = plt.subplots(2, 3, figsize=(WIDTH, 4.9), sharex=True, sharey="row")
+    for column, (tail, label) in enumerate(TAILS):
+        block = data[np.isclose(data["tail"], tail)]
         direction_axis(axes[0, column], block, "asymmetry")
         direction_axis(axes[1, column], block, "reversal")
-        axes[0, column].set_title(f"{title}: edge asymmetry")
-        axes[1, column].set_title(f"{title}: reversed ancestry")
-        reference_line(axes[0, column], 0, "No direction", 0.01)
-        reference_line(axes[1, column], 0.5, "Random order", 0.01)
-        axes[1, column].set_xlabel(r"Scaling ratio $\lambda=q(u)/p$")
-        plain_log_axis(axes[1, column], [0.1, 0.25, 0.5, 1, 2, 4])
+        axes[0, column].set_title(f"{label} in each tail")
+        axes[1, column].set_title(f"{label} in each tail")
+        reference_line(axes[0, column], 0, "No direction" if column == 0 else None, 0.99, False)
+        reference_line(axes[1, column], 0.5, "Random order" if column == 0 else None)
+        axes[1, column].set_xlabel("Number of assets p")
+        plain_log_axis(axes[1, column], [5, 10, 20, 60])
     axes[0, 0].set_ylabel(r"Mean $D_{ij}$ on true edges")
     axes[1, 0].set_ylabel("Fraction reversed by EASE")
-    axes[1, 0].set_ylim(-0.02, 1)
+    axes[1, 0].set_ylim(-0.03, 1)
+    fig.align_ylabels(axes[:, 0])
     letter(axes.ravel())
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, ncol=5, loc="upper center")
-    finish(fig, "figure_3_direction", (0, 0, 1, 0.955))
+    fig.legend(handles, labels, ncol=5, loc="upper center", columnspacing=1.2)
+    finish(fig, "figure_3_direction", (0, 0, 1, 0.95))
 
 
 def direction_grid(structure, name):
     data = table("e3_direction").query("structure == @structure")
     cells = [(effect, df) for effect in (0.3, 0.6) for df in (3, 5)]
-    fig, axes = plt.subplots(3, 4, figsize=(WIDTH, 5.8), sharex=True, sharey="row")
+    fig, axes = plt.subplots(6, 4, figsize=(WIDTH, 8.4), sharex=True)
+    for half, (value, reference, text) in enumerate((("asymmetry", 0, r"Mean $D_{ij}$"), ("reversal", 0.5, "Reversed"))):
+        block = axes[3 * half:3 * half + 3]
+        for row, (tail, label) in enumerate(TAILS):
+            for column, (effect, df) in enumerate(cells):
+                chosen = data[(data.effect == effect) & (data.df == df) & np.isclose(data["tail"], tail)]
+                direction_axis(block[row, column], chosen, value)
+                reference_line(block[row, column], reference)
+                block[row, column].set_ylim((-0.45, 0.55) if half == 0 else (-0.05, 1.05))
+                if column:
+                    block[row, column].tick_params(labelleft=False)
+            block[row, 0].set_ylabel(f"{text}\n{label} tail")
     for column, (effect, df) in enumerate(cells):
-        block = data[(data.effect == effect) & (data.df == df)]
-        for row, value in enumerate(("asymmetry", "reversal", "flagged")):
-            direction_axis(axes[row, column], block, value)
-            reference_line(axes[row, column], (0, 0.5, 0)[row])
         axes[0, column].set_title(f"β = {effect}, df = {df}")
-        plain_log_axis(axes[2, column], [0.1, 0.5, 2])
-        axes[2, column].set_xlabel(r"Scaling ratio $\lambda$")
-    for ax, label in zip(axes[:, 0], (r"Mean $D_{ij}$", "Fraction reversed", r"Both $\Psi>0.95$, fraction")):
-        ax.set_ylabel(label)
+        plain_log_axis(axes[5, column], [5, 10, 20, 60])
+        axes[5, column].set_xlabel("Number of assets p")
     fig.align_ylabels(axes[:, 0])
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, ncol=5, loc="upper center", columnspacing=1.2)
-    finish(fig, name, (0, 0, 1, 0.95))
+    finish(fig, name, (0, 0, 1, 0.965))
 
 
 def real_factor():
